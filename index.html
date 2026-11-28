@@ -51,7 +51,6 @@
   a{ color: inherit; text-decoration: none; }
   button{ font-family: inherit; cursor: pointer; }
 
-  /* ---------- Nav ---------- */
   nav{
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
@@ -83,7 +82,6 @@
   }
   nav .links button:hover{ background: rgba(242, 169, 59, 0.15); color: var(--cream); }
 
-  /* ---------- Views ---------- */
   .view{ display: none; position: relative; z-index: 2; }
   .view.active{ display: block; animation: fadeIn 0.35s ease; }
   .view:not(#view-inicio){ padding-top: 40px; }
@@ -92,7 +90,6 @@
     to{ opacity: 1; transform: translateY(0); }
   }
 
-  /* ---------- Hero ---------- */
   #view-inicio{
     min-height: 100vh;
     display: none;
@@ -151,7 +148,7 @@
     max-width: 560px;
     margin: 0 auto;
     font-size: clamp(15px, 2vw, 18px);
-    line-height: 1.75;
+    line-height: 1.85;
     color: rgba(251, 243, 228, 0.88);
   }
   .role-line em{
@@ -181,7 +178,6 @@
   .cta-btn .arrow{ font-size: 20px; transition: transform 0.3s; }
   .cta-btn:hover .arrow{ transform: translateX(4px); }
 
-  /* ---------- Section heads ---------- */
   .sec-head{ text-align: center; padding: 80px 6vw 20px; }
   .sec-head .kicker{
     font-family: 'Instrument Serif', serif;
@@ -210,7 +206,6 @@
     line-height: 1.6;
   }
 
-  /* ---------- Ramas overview ---------- */
   #ramas{ padding: 40px 0; }
   .branches{
     display: grid;
@@ -263,7 +258,6 @@
     margin-top: 8px;
   }
 
-  /* ---------- Branch blocks ---------- */
   .branch-block{ padding-bottom: 40px; }
 
   .folder-grid{
@@ -317,7 +311,6 @@
     opacity: 0.85;
   }
 
-  /* ---------- Modal ---------- */
   .modal-overlay{
     position: fixed; inset: 0; z-index: 200;
     background: rgba(15, 7, 4, 0.7);
@@ -474,7 +467,6 @@
     color: var(--cream);
   }
 
-  /* ---------- Sobre mí ---------- */
   #sobremi-bio{
     max-width: 1000px;
     margin: 0 auto;
@@ -570,7 +562,6 @@
   }
   .sticker:hover{ transform: rotate(-3deg) scale(1.04); }
 
-  /* ---------- Herramientas ---------- */
   #herramientas{ padding: 40px 0 80px; }
   .sticker-sheet{
     display: flex; flex-wrap: wrap; gap: 18px; justify-content: center;
@@ -600,7 +591,6 @@
     opacity: 0.75;
   }
 
-  /* ---------- Contacto ---------- */
   #contacto-block{
     margin: 40px 6vw 80px;
     padding: 80px 6vw;
@@ -687,14 +677,14 @@
   <section id="view-inicio" class="view active">
     <div class="sun" aria-hidden="true"></div>
     <div class="hero-content">
-      <span class="hero-kicker">portafolio · 2025</span>
+      <span class="hero-kicker">portafolio · 2026</span>
       <h1 class="name">fabi</h1>
       <p class="role-line">
-        Estudiante de <em>Comunicación y Medios Audiovisuales</em> en la UPN.
+        <em>Comunicadora audiovisual en medios digitales.</em><br>
         Entre el <b>set</b>, la <b>sala de edición</b> y las <b>redes</b>.
       </p>
       <button onclick="irA('ramas')" class="cta-btn">
-        empezar <span class="arrow">→</span>
+        ver mi trabajo <span class="arrow">→</span>
       </button>
     </div>
   </section>
@@ -702,16 +692,15 @@
   <!-- ============ VISTA: RAMAS ============ -->
   <section id="view-ramas" class="view">
     <div class="sec-head">
-      <span class="kicker">por dónde me muevo</span>
       <h2>ramas</h2>
-      <p class="lead">Cuatro caminos que crecen del mismo tronco.</p>
+      <p class="lead">Las áreas en las que trabajo.</p>
     </div>
 
     <div class="branches">
       <button onclick="irA('audiovisual')" class="branch-card">
         <div class="branch-icon" style="background:linear-gradient(135deg,var(--terracotta),var(--wine));">🎬</div>
         <h3>Audiovisual</h3>
-        <p>Producción en set, sonido, edición y postproducción. Mi rama principal.</p>
+        <p>Mi rama principal. Producción en set, sonido, edición y postproducción.</p>
         <span class="branch-meta" id="count-audiovisual">06 carpetas</span>
       </button>
       <button onclick="irA('transmedia')" class="branch-card">
@@ -729,7 +718,7 @@
       <button onclick="irA('diseno')" class="branch-card">
         <div class="branch-icon" style="background:linear-gradient(135deg,var(--amber),var(--lemon)); color:var(--ink);">🎨</div>
         <h3>Diseño</h3>
-        <p>Afiches, posters y diseño gráfico para redes. En crecimiento.</p>
+        <p>Explorando el diseño gráfico y las piezas para redes.</p>
         <span class="branch-meta" id="count-diseno">02 carpetas</span>
       </button>
     </div>
