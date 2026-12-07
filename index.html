@@ -415,6 +415,8 @@
   }
   .detail-video-wrap{ position: relative; width: 100%; padding-top: 56.25%; background: #000; }
   .detail-video-wrap iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .detail-video-vertical{ position: relative; width: 100%; max-width: 320px; margin: 0 auto; padding-top: 177.78%; background: #000; }
+  .detail-video-vertical iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .detail-cover-static{
     aspect-ratio: 16/9;
     display: flex; align-items: center; justify-content: center;
@@ -673,7 +675,6 @@
 
 <main>
 
-  <!-- ============ VISTA: INICIO ============ -->
   <section id="view-inicio" class="view active">
     <div class="sun" aria-hidden="true"></div>
     <div class="hero-content">
@@ -689,7 +690,6 @@
     </div>
   </section>
 
-  <!-- ============ VISTA: RAMAS ============ -->
   <section id="view-ramas" class="view">
     <div class="sec-head">
       <h2>ramas</h2>
@@ -723,7 +723,6 @@
       </button>
     </div>
 
-    <!-- AUDIOVISUAL -->
     <section id="audiovisual" class="branch-block">
       <div class="sec-head">
         <span class="kicker">rama 01</span>
@@ -733,7 +732,6 @@
       <div class="folder-grid" id="grid-audiovisual"></div>
     </section>
 
-    <!-- TRANSMEDIA -->
     <section id="transmedia" class="branch-block">
       <div class="sec-head">
         <span class="kicker">rama 02</span>
@@ -743,7 +741,6 @@
       <div class="folder-grid" id="grid-transmedia"></div>
     </section>
 
-    <!-- MARKETING -->
     <section id="marketing" class="branch-block">
       <div class="sec-head">
         <span class="kicker">rama 03</span>
@@ -753,7 +750,6 @@
       <div class="folder-grid" id="grid-marketing"></div>
     </section>
 
-    <!-- DISEÑO -->
     <section id="diseno" class="branch-block">
       <div class="sec-head">
         <span class="kicker">rama 04</span>
@@ -764,7 +760,6 @@
     </section>
   </section>
 
-  <!-- ============ VISTA: SOBRE MÍ ============ -->
   <section id="view-sobremi" class="view">
     <div class="sec-head">
       <span class="kicker">conóceme</span>
@@ -812,7 +807,6 @@
       </div>
     </div>
 
-    <!-- HERRAMIENTAS -->
     <section id="herramientas">
       <div class="sec-head">
         <span class="kicker">lo que uso</span>
@@ -828,7 +822,6 @@
       </div>
     </section>
 
-    <!-- CONTACTO -->
     <div id="contacto-block">
       <h2>hablemos</h2>
       <p class="lead">Estoy abierta a colaborar en producción, set y postproducción de sonido. Escríbeme.</p>
@@ -854,7 +847,6 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ============ NAVEGACIÓN ============ */
   function irA(id){
     if (id === 'inicio' || id === 'ramas' || id === 'sobremi') {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -877,9 +869,7 @@
     if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
   }
 
-  /* ============ DATOS ============ */
   const categories = [
-    /* AUDIOVISUAL */
     { id: 'documentales', branch: 'audiovisual', title: 'Documentales', icon: '📹',
       cover: 'linear-gradient(135deg, #7A1F1F, #C4512D)', items: [] },
     { id: 'series', branch: 'audiovisual', title: 'Series & Miniseries', icon: '🎞️',
@@ -935,15 +925,13 @@
       ]
     },
 
-    /* TRANSMEDIA */
     { id: 'lumineux', branch: 'transmedia', title: 'Universo Lumineux', icon: '✨',
       cover: 'linear-gradient(135deg, #7A1F1F, #F2A93B)',
       items: [
         { title: 'Lumineux — Trailer de la película', badge: 'Transmedia · Producto principal', badgeColor: '#7A1F1F', icon: '🎬',
           cover: 'linear-gradient(135deg, #7A1F1F, #F2A93B)',
           description: 'Trailer del producto principal del universo Lumineux.',
-          role: '[Tu rol.]',
-          represents: 'Mi primer proyecto transmedia. El que más cariño le tengo.',
+          role: '[Tu rol.]', represents: 'Mi primer proyecto transmedia. El que más cariño le tengo.',
           videoId: 'LhAye0gJ4Zc' },
         { title: 'Lumineux — Trailer transmedia', badge: 'Transmedia · Universo completo', badgeColor: '#C4512D', icon: '🌌',
           cover: 'linear-gradient(135deg, #C4512D, #F5E6A8)',
@@ -982,6 +970,11 @@
           description: 'Capítulo 2 de la miniserie Demogracia.',
           role: '[Tu rol.]', represents: '[Qué significa.]',
           videoId: '8R6gDa-md8U' },
+        { title: 'Demogracia — Episodio 3', badge: 'Transmedia · Miniserie', badgeColor: '#A03A20', icon: '🎞️',
+          cover: 'linear-gradient(135deg, #A03A20, #F2A93B)',
+          description: 'Capítulo 3 de la miniserie Demogracia.',
+          role: '[Tu rol.]', represents: '[Qué significa.]',
+          videoId: 'WgHoEpXG3OY' },
         { title: 'Expertos en nada', badge: 'Transmedia · Podcast', badgeColor: '#6B7A3A', icon: '🎙️',
           cover: 'linear-gradient(135deg, #6B7A3A, #C4512D)',
           description: 'Podcast de 3 episodios del universo Demogracia. Edité el ep 2 y supervisé/aprobé la edición de los 3.',
@@ -1027,7 +1020,6 @@
       ]
     },
 
-    /* MARKETING */
     { id: 'redes', branch: 'marketing', title: 'Contenido para Redes', icon: '📱',
       cover: 'linear-gradient(135deg, #6B7A3A, #A8B07C)',
       items: [
@@ -1041,21 +1033,60 @@
     { id: 'campanas', branch: 'marketing', title: 'Campañas Publicitarias', icon: '📣',
       cover: 'linear-gradient(135deg, #F2A93B, #C4512D)',
       items: [
-        { title: 'Nescafé', badge: 'Campaña transmedia · NORU', badgeColor: '#E8752E', icon: '☕',
+        { title: 'Nescafé — Spot madre', badge: 'Campaña transmedia · Producto principal', badgeColor: '#C4512D', icon: '☕',
           cover: 'linear-gradient(135deg, #F2A93B, #C4512D)',
-          description: 'Campaña transmedia desarrollada con NORU.',
-          role: '[Tu rol y piezas.]', represents: '[Qué significa.]' }
+          description: 'Video madre de la campaña transmedia de Nescafé. De aquí parte todo el universo de piezas.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: 'oiX8J5JDlnI' },
+        { title: 'Nescafé — Non-skip ad', badge: 'Campaña transmedia · Versión corta', badgeColor: '#E8752E', icon: '⏱️',
+          cover: 'linear-gradient(135deg, #E8752E, #F2A93B)',
+          description: 'Versión non-skip de la campaña: corta y directa, pensada para no ser saltada.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: 'HaTCYAS5NGc' },
+        { title: 'Nescafé — Cápsula 1', badge: 'Campaña transmedia · Cápsula', badgeColor: '#C4512D', icon: '🎞️',
+          cover: 'linear-gradient(135deg, #F2A93B, #C4512D)',
+          description: 'Cápsula de video de la campaña transmedia de Nescafé.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: '-KvXlx_bZyE', vertical: true },
+        { title: 'Nescafé — Cápsula 2', badge: 'Campaña transmedia · Cápsula', badgeColor: '#C4512D', icon: '🎞️',
+          cover: 'linear-gradient(135deg, #F2A93B, #C4512D)',
+          description: 'Cápsula de video de la campaña transmedia de Nescafé.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: 'PT6-H0loDHg', vertical: true },
+        { title: 'Nescafé — Cápsula 3', badge: 'Campaña transmedia · Cápsula', badgeColor: '#C4512D', icon: '🎞️',
+          cover: 'linear-gradient(135deg, #F2A93B, #C4512D)',
+          description: 'Cápsula de video de la campaña transmedia de Nescafé.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: 'dOilMAqhiFc', vertical: true },
+        { title: 'Nescafé — Cápsula 4', badge: 'Campaña transmedia · Cápsula', badgeColor: '#C4512D', icon: '🎞️',
+          cover: 'linear-gradient(135deg, #F2A93B, #C4512D)',
+          description: 'Cápsula de video de la campaña transmedia de Nescafé.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: '2oiUtPb2U3U', vertical: true },
+        { title: 'Nescafé — Cápsula sonora 1', badge: 'Campaña transmedia · Cápsula sonora', badgeColor: '#6B7A3A', icon: '🎧',
+          cover: 'linear-gradient(135deg, #6B7A3A, #A8B07C)',
+          description: 'Cápsula sonora de la campaña transmedia de Nescafé.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: '8UOLGaMDUTk', vertical: true },
+        { title: 'Nescafé — Cápsula sonora 2', badge: 'Campaña transmedia · Cápsula sonora', badgeColor: '#6B7A3A', icon: '🎧',
+          cover: 'linear-gradient(135deg, #6B7A3A, #A8B07C)',
+          description: 'Cápsula sonora de la campaña transmedia de Nescafé.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: 'XMlNkw3rj88', vertical: true },
+        { title: 'Nescafé — Cápsula sonora 3', badge: 'Campaña transmedia · Cápsula sonora', badgeColor: '#6B7A3A', icon: '🎧',
+          cover: 'linear-gradient(135deg, #6B7A3A, #A8B07C)',
+          description: 'Cápsula sonora de la campaña transmedia de Nescafé.',
+          role: '[Tu rol.]', represents: '[Qué significó.]',
+          videoId: '5cqGYXAzlvI', vertical: true }
       ]
     },
 
-    /* DISEÑO */
     { id: 'afiches', branch: 'diseno', title: 'Afiches & Posters', icon: '🖼️',
       cover: 'linear-gradient(135deg, #A8B07C, #6B7A3A)', items: [] },
     { id: 'diseno-redes', branch: 'diseno', title: 'Diseño para Redes', icon: '🎨',
       cover: 'linear-gradient(135deg, #F5E6A8, #A8B07C)', items: [] }
   ];
 
-  /* ============ RENDER CARPETAS ============ */
   function renderFolders(branchId, gridId){
     const grid = document.getElementById(gridId);
     if (!grid) return;
@@ -1082,7 +1113,6 @@
   }
   updateBranchCounts();
 
-  /* ============ MODAL ============ */
   const overlay = document.getElementById('modal-overlay');
   const modalContent = document.getElementById('modal-content');
   let lastFocused = null;
@@ -1136,7 +1166,8 @@
     let media;
 
     if (item.videoId && !item.videoId.startsWith('PEGA')){
-      media = `<div class="detail-media detail-video-wrap">
+      const wrapClass = item.vertical ? 'detail-video-vertical' : 'detail-video-wrap';
+      media = `<div class="detail-media ${wrapClass}">
         <iframe src="https://www.youtube.com/embed/${item.videoId}" title="${item.title}"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen></iframe>
